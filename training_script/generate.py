@@ -101,7 +101,7 @@ def edm_sampler(
         else:
             # Classifier-Free Guidance (sample_with_cfg) for text/image conditioning.
             denoised = sample_with_cfg(net, x_hat, t_hat, latents_pos, latents_img_cond, class_labels, cfg)
-        d_cur = (x_hat - denoised) / t_hat  # predicted noise?
+        d_cur = (x_hat - denoised) / t_hat
         x_next = x_hat + (t_next - t_hat) * d_cur  # updates the sample
 
         # Apply 2nd order correction (improves stability).
